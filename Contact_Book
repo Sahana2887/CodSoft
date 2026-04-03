@@ -1,0 +1,96 @@
+contacts = []
+
+def show_menu():
+    print("\n" + "-" * 30)
+    print("CONTACT BOOK")
+    print("-" * 30)
+    print("1. Add contact")
+    print("2. View all contacts")
+    print("3. Search contact")
+    print("4. Delete contact")
+    print("0. Exit")
+    print("-" * 30)
+
+def add_contact():
+    name = input("Name: ").strip()
+    if not name:
+        print("Name is required!")
+        return
+    
+    phone = input("Phone: ").strip()
+    email = input("Email (optional): ").strip()
+    
+    contacts.append({"name": name, "phone": phone, "email": email})
+    print("Contact added ✓")
+
+def view_contacts():
+    if not contacts:
+        print("\nNo contacts yet.")
+        return
+    
+    print("\nCONTACTS:")
+    print("-" * 40)
+    for i, c in enumerate(contacts, 1):
+        print(f"{i}. {c['name']}  |  {c['phone']}")
+        if c['email']:
+            print(f" {c['email']}")
+    print("-" * 40)
+
+def search_contact():
+    if not contacts:
+        print("No contacts to search.")
+        return
+    
+    term = input("Search name or phone: ").strip().lower()
+    found = False
+    
+    print("\nResults:")
+    for c in contacts:
+        if term in c["name"].lower() or term in c["phone"]:
+            print(f"• {c['name']}  |  {c['phone']}")
+            if c['email']:
+                print(f" {c['email']}")
+            found = True
+    
+    if not found:
+        print("No match found.")
+
+def delete_contact():
+    if not contacts:
+        print("No contacts to delete.")
+        return
+    
+    view_contacts()
+    try:
+        num = int(input("\nEnter number to delete: "))
+        if 1 <= num <= len(contacts):
+            removed = contacts.pop(num - 1)
+            print(f"Deleted: {removed['name']}")
+        else:
+            print("Invalid number.")
+    except ValueError:
+        print("Please enter a number.")
+
+def main():
+    while True:
+        show_menu()
+        choice = input("Choose (0-4): ").strip()
+        
+        if choice == "1":
+            add_contact()
+        elif choice == "2":
+            view_contacts()
+        elif choice == "3":
+            search_contact()
+        elif choice == "4":
+            delete_contact()
+        elif choice == "0":
+            print("\nGoodbye!")
+            break
+        else:
+            print("Invalid choice.")
+        
+        input("\nPress Enter to continue...")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,46 @@
+print("=====================================")
+print("    Simple Calculator                ")
+print("=====================================")
+print("Operations available:")
+print("  1 → Addition (+)")
+print("  2 → Subtraction (-)")
+print("  3 → Multiplication (×)")
+print("  4 → Division (÷)")
+print("=====================================")
+try:
+    # Get input from user
+    num1 = float(input("Enter first number: "))
+    num2 = float(input("Enter second number: "))
+    
+    print("\nChoose operation (1-4):")
+    choice = input("→ ").strip()
+    
+    # Perform calculation based on choice
+    if choice == '1':
+        result = num1 + num2
+        operation = '+'
+    elif choice == '2':
+        result = num1 - num2
+        operation = '-'
+    elif choice == '3':
+        result = num1 * num2
+        operation = '×'
+    elif choice == '4':
+        if num2 == 0:
+            print("\nError: Division by zero is not allowed!")
+            exit()
+        result = num1 / num2
+        operation = '÷'
+    else:
+        print("\nInvalid choice! Please select 1, 2, 3 or 4.")
+        exit()
+    
+    # Show nice formatted result
+    print("\n" + "="*40)
+    print(f"  {num1} {operation} {num2}  =  {result}")
+    print("="*40)
+
+except ValueError:
+    print("\nError: Please enter valid numbers only.")
+except Exception as e:
+    print(f"\nAn unexpected error occured: {e}")        
